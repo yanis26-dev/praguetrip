@@ -154,6 +154,9 @@
     .flight { min-width: 0; }
     .flight small { display: block; margin-bottom: 5px; color: var(--muted); font-size: 11px; }
     .flight strong { display: block; font-size: 14px; line-height: 1.4; }
+    .flight__places { display: flex !important; align-items: center; justify-content: center; gap: 7px; direction: ltr; white-space: nowrap; }
+    .flight__places span { direction: rtl; unicode-bidi: isolate; }
+    .flight__places i { color: var(--gold); font-style: normal; }
     .flight__route { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; direction: ltr; justify-content: flex-end; }
     .flight__route b { font-size: 20px; }
     .flight__route span { color: var(--muted); font-size: 12px; }
@@ -442,13 +445,13 @@
       <section class="panel flight-panel" aria-label="פרטי טיסות">
         <div class="flight">
           <small>הלוך · חמישי 17.12</small>
-          <strong>נתב״ג ← פראג</strong>
+          <strong class="flight__places" aria-label="מנתב״ג לפראג"><span>נתב״ג</span><i aria-hidden="true">→</i><span>פראג</span></strong>
           <div class="flight__route"><b>13:45</b><span>→</span><b>16:45</b></div>
         </div>
         <div class="flight-divider" aria-hidden="true"><i data-icon="plane"></i></div>
         <div class="flight">
           <small>חזור · ראשון 20.12</small>
-          <strong>פראג ← נתב״ג</strong>
+          <strong class="flight__places" aria-label="מפראג לנתב״ג"><span>פראג</span><i aria-hidden="true">→</i><span>נתב״ג</span></strong>
           <div class="flight__route"><b>13:30</b><span>→</span><b>18:15</b></div>
         </div>
       </section>
