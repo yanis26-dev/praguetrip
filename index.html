@@ -243,6 +243,7 @@
     .category--arrival, .category--culture { color: #315e6d; background: #e4f0f2; }
     .category--market, .category--attraction { color: #89601d; background: var(--gold-soft); }
     .category--food { color: #93413d; background: var(--red-soft); }
+    .category--reservation { color: #fff; background: var(--forest-2); }
     .category--shopping { color: #654f75; background: #eee7f2; }
     .category--breakfast { color: #2d6859; background: #e1f0ea; }
     .category--warning { color: #93413d; background: var(--red-soft); }
@@ -442,18 +443,18 @@
         <div class="flight">
           <small>הלוך · חמישי 17.12</small>
           <strong>נתב״ג ← פראג</strong>
-          <div class="flight__route"><b>10:00</b><span>→</span><b>13:00</b></div>
+          <div class="flight__route"><b>13:45</b><span>→</span><b>16:45</b></div>
         </div>
         <div class="flight-divider" aria-hidden="true"><i data-icon="plane"></i></div>
         <div class="flight">
           <small>חזור · ראשון 20.12</small>
           <strong>פראג ← נתב״ג</strong>
-          <div class="flight__route"><b>14:30</b><span>→</span><b>19:15</b></div>
+          <div class="flight__route"><b>13:30</b><span>→</span><b>18:15</b></div>
         </div>
       </section>
       <section class="panel progress-panel" aria-label="התקדמות בטיול">
-        <div class="progress-head"><strong>ההתקדמות שלכם</strong><span id="progressLabel">0 מתוך 15</span></div>
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-head"><strong>ההתקדמות שלכם</strong><span id="progressLabel">0 מתוך 17</span></div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
         <p class="progress-caption" id="progressCaption">סמנו פעילות כהושלמה או דלגו עליה.</p>
       </section>
     </div>
@@ -488,27 +489,38 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    const lunchOptions = [
+      { title: "Lokál U Bílé kuželky — ליד גשר קארל", desc: "פאב־מסעדה צ'כי קלאסי עם פילזנר טרייה, גולאש, שניצל וגבינה מטוגנת. מתאים במיוחד אחרי המצודה ומאלה סטרנה. פתוח ו׳–ש׳ 11:00–00:00 · כ־200–600 CZK.", map: "https://maps.google.com/maps?cid=12224986149545632672", url: "https://lokal-ubilekuzelky.ambi.cz/" },
+      { title: "Naše maso — קצבייה־ביסטרו", desc: "המבורגר בקר מיושן, Sekaná, פסטרמה וטרטר ברחוב Dlouhá בעיר העתיקה. פתוח ו׳–ש׳ 10:00–22:00 · מחיר בינוני; ביום ראשון סגור.", map: "https://maps.google.com/maps?cid=6156858937695005815", url: "https://www.nasemaso.cz/" },
+      { title: "Kantýna — בשרים ליד כיכר ואצלב", desc: "קצבייה ומזנון בשרים בבניין בנק היסטורי: פסטרמה בלחם, קרפצ'יו, צ'יזבורגר ובירה. פתוח ו׳–ש׳ 11:30–23:00 · כ־300–900 CZK.", map: "https://maps.google.com/maps?cid=9349203207034510355", url: "https://www.kantyna.ambi.cz/" },
+      { title: "Eska — ביסטרו ומאפייה בקרלין", desc: "מטבח צ'כי מודרני עם לחם מחמצת, תפוחי אדמה באפר וטרטר. שישי 08:00–18:00, שבת 09:00–18:00 · כ־200–600 CZK.", map: "https://maps.google.com/maps?cid=12527696443635189178", url: "https://eska.ambi.cz/" },
+      { title: "Krystal Bistro — קרלין", desc: "צ'כי עם טאץ' צרפתי: קונפי ברווז, שניצל עגל, טרטר וכיסוני פירות. שישי 11:00–15:00, שבת 11:00–23:00 · כ־300–800 CZK.", map: "https://maps.google.com/maps?cid=10154019642931484974", url: "https://www.krystal-bistro.cz/en" },
+      { title: "Výčep — מטבח צ'כי עכשווי", desc: "מסעדה מומלצת מישלן בווינוהרדי: שניצל עגל, בירת Dalešice וקינוח Větrník. שישי 11:00–23:00, שבת 12:00–23:00 · לרוב 1,000+ CZK.", map: "https://maps.google.com/maps?cid=9074380565814743818", url: "https://www.vycepkorunni.cz/" },
+      { title: "U Kroka — ליד וישהראד", desc: "מסעדה משפחתית צ'כית עם Svíčková, מרק שום מעושן וגולאש. פתוח מדי יום 11:30–23:00; המטבח נח בין 16:00–17:00 · כ־300–800 CZK.", map: "https://maps.google.com/maps?cid=10644314521069821426", url: "https://www.ukroka.cz/" },
+      { title: "Bjukitchen — צהריים קלילים במרכז", desc: "ביסטרו ומאפייה צמחוניים עם מרקים, ארוחות צהריים עונתיות, מאפים וקפה. שישי 08:00–18:00, שבת 09:00–18:00 · כ־200–500 CZK.", map: "https://maps.google.com/maps?cid=10694353306014132166", url: "https://bjukitchen.cz/en/" }
+    ];
+
     const itineraryData = [
       {
         id: "day-1", date: "2026-12-17", number: "17", weekday: "חמישי", label: "יום 1", title: "נחיתה ומסלול שווקי חג המולד",
         slots: [
           {
-            time: "13:00–15:00", category: "נחיתה + צ'ק-אין", type: "arrival",
+            time: "16:45–18:30", category: "נחיתה + צ'ק-אין", type: "arrival",
             options: [
-              { title: "נחיתה בפראג (PRG) ונסיעה למלון", desc: "הטיסה נוחתת ב-13:00. אחרי דרכונים ומזוודות, נסיעה של כ-30-40 דקות לשכונת Karlín. צ'ק-אין ב-Hotel Pulse8 בערך 14:30-15:00.", map: "Václav Havel Airport Prague" }
+              { title: "נחיתה בפראג (PRG) ונסיעה למלון", desc: "הטיסה יוצאת מנתב״ג ב־13:45 ונוחתת בפראג ב־16:45. אחרי דרכונים ומזוודות, נסיעה של כ־30–40 דקות לקרלין וצ'ק־אין ב־Hotel Pulse8 סביב 18:15–18:30.", map: "Václav Havel Airport Prague" }
             ]
           },
           {
-            time: "15:30–19:00", category: "🎄 מסלול שווקי חג המולד", type: "market",
+            time: "19:00–21:30", category: "🎄 מסלול שווקי חג המולד", type: "market",
             options: [
-              { title: "מסלול: העיר העתיקה ← כיכר הרפובליקה ← Havelské tržiště", desc: "מ-15:30 כבר מתחיל להחשיך. התחילו בכיכר העיר העתיקה (השעון האסטרונומי, העץ הענק, Trdelník ויין חם), 5 דקות הליכה לכיכר הרפובליקה ליד Palladium, וסיום בשוק הקטן והאותנטי Havelské tržiště.", map: "Old Town Square Prague" },
+              { title: "מסלול: העיר העתיקה ← כיכר הרפובליקה ← Havelské tržiště", desc: "אחרי הצ'ק־אין התחילו בכיכר העיר העתיקה (השעון האסטרונומי, העץ הענק, Trdelník ויין חם), המשיכו לכיכר הרפובליקה ליד Palladium וסיימו בשוק הקטן Havelské tržiště.", map: "Old Town Square Prague" },
               { title: "מסלול אוכל חג מולד + גבינה צלויה", desc: "מתחילים בשוק ואצלב עם גבינה צלויה, ממשיכים ל־Pekárna Kabát ל־vánočka, ל־Zrno zrnko ליין חם ועוגיות חג, דרך מגדל אבק השריפה, Aux Merveilleux de Fred לקינוח צרפתי, ומסיימים ב־Perníčkův sen עם ג'ינג'רברד. בחרו את הסניפים הקרובים למסלול במפות.", map: "Pekárna Kabát Wenceslas Square Prague" },
-              { title: "שוק חג המולד Anděl + Smíchov", desc: "בחירה מקומית ופחות תיירותית: דוכני חג ומאכלים במדרחוב ליד תחנת Anděl. השוק פתוח בתאריכי הטיול עד 20:00, ואפשר לשלב סיבוב קצר ב־Nový Smíchov הסמוך.", map: "Anděl Christmas Market Prague" },
+              { title: "שוק חג המולד Anděl + Smíchov", desc: "בחירה מקומית ופחות תיירותית ליד תחנת Anděl. בגלל הסגירה ב־20:00, זו אפשרות רק אם יוצאים ישירות מהמלון ומגיעים מוקדם; אחרת בחרו במסלול העיר העתיקה.", map: "Anděl Christmas Market Prague" },
               { title: "ערב רגוע בקרלין (אם עייפים מהטיסה)", desc: "הליכה קלה בין בתי הקפה והמאפיות של קרלין ליד המלון, בלי לחץ אחרי יום נסיעה — אפשר להשלים שווקים בימים הבאים.", map: "Karlín Prague" }
             ]
           },
           {
-            time: "ערב", category: "ארוחת ערב מועדפת", type: "food",
+            time: "21:30", category: "ארוחת ערב מועדפת", type: "food",
             options: [
               { title: "מסעדת Pasta Fresca (בקשת חובה)", desc: "מסעדה איטלקית מעולה מבית Ambiente בעיר העתיקה. פסטות טריות המיוצרות במקום, יין איכותי ואווירה חמה.", map: "Pasta Fresca Prague" },
               { title: "🥩 מסעדת Kantýna", desc: "מקדש בשרים ובירה – קצבייה ומסעדה שבה מזמינים נתחי בשר איכותיים, סטייקים וקרפצ'יו. כ-5 דקות הליכה מכיכר הרפובליקה/העיר העתיקה — נכנס מצוין בסוף מסלול השווקים.", map: "Kantýna Prague" },
@@ -519,7 +531,7 @@
         ]
       },
       {
-        id: "day-2", date: "2026-12-18", number: "18", weekday: "שישי", label: "יום 2", title: "מצודת פראג, שופינג & SaSaZu",
+        id: "day-2", date: "2026-12-18", number: "18", weekday: "שישי", label: "יום 2", title: "מצודת פראג, שופינג & SAMNA ב־20:30",
         slots: [
           {
             time: "בוקר", category: "בראנץ' / קפה ומתוק", type: "breakfast",
@@ -538,6 +550,10 @@
             ]
           },
           {
+            time: "13:00–14:30", category: "🍽️ ארוחת צהריים — לפי האזור", type: "food",
+            options: lunchOptions
+          },
+          {
             time: "אחר הצהריים", category: "שופינג", type: "shopping",
             options: [
               { title: "שופינג בקניון Palladium ומדרחוב Na Příkopě", desc: "מרכז קניות ענק בכיכר הרפובליקה ורחוב השופינג הראשי כולל כל הרשתות הבינלאומיות. זו הבחירה הכי מרכזית וקלה לשילוב עם העיר העתיקה וארוחת הערב.", map: "Palladium Prague", url: "https://www.palladiumpraha.cz/en/" },
@@ -549,19 +565,15 @@
             ]
           },
           {
-            time: "לילה", category: "ארוחת ערב & בילוי מועדף", type: "food",
+            time: "18:30–20:00", category: "🎄 שוק ואצלב לפני ההזמנה", type: "market",
             options: [
-              { title: "מסעדת SaSaZu (בקשת חובה)", desc: "מסעדת פיוז'ן אסייתית יוקרתית ותוססת במתחם Holešovice. מנות אסיאתיות מטורפות, קוקטיילים מושקעים ואווירת לילה מוזיקלית.", map: "SaSaZu Prague" },
-              { title: "Manifesto Market Anděl", desc: "מתחם אוכל רחוב וקוקטיילים פתוח ומעוצב עם מגוון מטבחים מכל העולם.", map: "Manifesto Market Anděl Prague" },
-              { title: "🥩 ערב בשרים: Čestr + שוק כיכר ואצלב", desc: "הסטייקהאוס המוביל בפראג (קבוצת Ambiente) — נתחי בקר מגזע צ'כי מיוחד (Český strakatý skot), ממש בכיכר ואצלב. אחרי הארוחה השוק נמצא בצעד אחד מהיציאה מהמסעדה.", map: "Čestr Prague" },
-              { title: "Gruzie Restaurant — אוכל ומופע", desc: "ערב גאורגי בעיר העתיקה עם חינקלי, חצ'פורי, בשרים מהאש ויין גאורגי. שישי הוא תזמון מצוין: מוזיקה חיה 18:00–22:00 ומופע ריקוד סביב 20:00; מומלץ להזמין מקום.", map: "Gruzie Restaurant Prague", url: "https://gruzierestaurant.cz/en/" },
-              { title: "HanSik — Korean BBQ", desc: "מסעדה קוריאנית מודרנית במתחם Masaryčka עם ברביקיו קוריאני, bibimbap ומנות לחלוקה. מרכזית ונוחה לחזרה למלון בקרלין.", map: "HanSik Restaurant Prague", url: "https://ihansik.cz/" }
+              { title: "כיכר ואצלב בדרך ל־SAMNA", desc: "סיימו את השופינג, עברו בשוק של כיכר ואצלב וצאו לכיוון העיר העתיקה עד 20:00 כדי להגיע בנחת להזמנה ב־20:30.", map: "Wenceslas Square Prague" }
             ]
           },
           {
-            time: "אחרי חצות", category: "🎄 בונוס: כיכר ואצלב בלילה", type: "night",
+            time: "20:30", category: "✓ הזמנה מאושרת", type: "reservation",
             options: [
-              { title: "עצירה קצרה בכיכר ואצלב בדרך חזרה מהולשוביצה", desc: "לא בתוכנית המקורית אבל בדרך — 10 דקות עצירה. השוק והאווירה שם שונים לגמרי בלילה מהעיר העתיקה.", map: "Wenceslas Square Prague" }
+              { title: "SAMNA Prague — מאיר אדוני", desc: "הזמנה קבועה ליום שישי בשעה 20:30. מסעדת השף של מאיר אדוני ב־Ovocný trh 6, עם השפעות צפון־אפריקאיות, ים־תיכוניות ואסייתיות. מומלץ להגיע 10–15 דקות לפני.", map: "SAMNA Prague Ovocný trh 6", url: "https://www.samnaprague.com/" }
             ]
           }
         ]
@@ -583,6 +595,10 @@
             ]
           },
           {
+            time: "13:00–15:00", category: "🍽️ ארוחת צהריים — לבחירה", type: "food",
+            options: lunchOptions
+          },
+          {
             time: "אחר הצהריים", category: "תרבות & אוכל / המשך קניות", type: "culture",
             options: [
               { title: "הרובע היהודי (Josefov) + צהריים ב-Naše Maso", desc: "סיור בבתי הכנסת ובית הקברות העתיק, ועצירה לארוחת בשרים ב-Naše Maso (אטליז הבוטיק המפורסם).", map: "Jewish Quarter Prague" },
@@ -598,41 +614,38 @@
             ]
           },
           {
-            time: "ערב", category: "ארוחת ערב", type: "food",
+            time: "17:30–19:30", category: "🎄 שוק לפני ההזמנה", type: "market",
             options: [
-              { title: "Lokál Hamburk (או סניף Lokál Dlouhá)", desc: "חוויה צ'כית אותנטית עם אוכל מסורתי (גולאש, שניצל, גבינה מטוגנת) ובירה מהחבית.", map: "Lokál Hamburk Prague" },
-              { title: "Dish Fine Burger Bistro", desc: "אחת מהמבורגריות הגורמה הטובות באירופה.", map: "Dish Fine Burger Bistro Prague" },
-              { title: "FAT CAT — המבורגר ובירת קראפט", desc: "המבורגרים גדולים, בירות קראפט ואווירה קלילה במרכז העיר. מתאים לקבוצה שרוצה ארוחה לא פורמלית אחרי יום עמוס.", map: "FAT CAT Prague", url: "https://fat-cat.cz/locations" },
-              { title: "Ristorante Pizzeria Giovanni", desc: "פיצה נפוליטנית, פסטה ומנות איטלקיות במיקום מרכזי, כמה צעדים מהשעון האסטרונומי. אופציה נוחה אם מסיימים את אחר הצהריים בעיר העתיקה.", map: "Ristorante Pizzeria Giovanni Kožná Prague", url: "https://giovanni-restaurant.net/" }
+              { title: "Náměstí Míru לפני ארוחת הערב", desc: "בקרו בשוק המקומי והאותנטי לפני ההזמנה. צאו ממנו עד 19:30 כדי להגיע בנחת ל־CISLO בשעה 20:30.", map: "Náměstí Míru Prague" }
             ]
           },
           {
-            time: "ערב מאוחר", category: "🎄 שוק אותנטי - בונוס", type: "market",
+            time: "20:30", category: "✓ הזמנה מאושרת", type: "reservation",
             options: [
-              { title: "Náměstí Míru בלילה", desc: "אחרי הארוחה, סיימו את הימים ה'גדולים' בשוק הכי אותנטי ופחות תיירותי בעיר, בפתחה של כנסייה גותית — האהוב על המקומיים ופחות עמוס.", map: "Náměstí Míru Prague" }
+              { title: "CISLO — ארוחת ערב", desc: "הזמנה קבועה ליום שבת בשעה 20:30. מומלץ לפתוח את המיקום במפות ולצאת מהפעילות הקודמת מספיק מוקדם כדי להגיע 10–15 דקות לפני.", map: "CISLO Prague" }
             ]
           }
         ]
       },
       {
-        id: "day-4", date: "2026-12-20", number: "20", weekday: "ראשון", label: "יום 4", title: "המראה 14:30, בלי זמן להרחבות",
+        id: "day-4", date: "2026-12-20", number: "20", weekday: "ראשון", label: "יום 4", title: "המראה 13:30, בלי זמן להרחבות",
         slots: [
           {
-            time: "07:30–09:30", category: "בוקר קצר ⚠️", type: "warning",
+            time: "07:30–09:00", category: "בוקר קצר ⚠️", type: "warning",
             options: [
-              { title: "קפה ומאפה ליד המלון בקרלין", desc: "Proti Proudu או Bistro Karlín. אין זמן להרחבות היום — הטיסה יוצאת ב-14:30.", map: "Proti Proudu Prague" }
+              { title: "קפה ומאפה ליד המלון בקרלין", desc: "Proti Proudu או Bistro Karlín. אין זמן להרחבות היום — הטיסה יוצאת ב־13:30.", map: "Proti Proudu Prague" }
             ]
           },
           {
-            time: "09:30–11:00", category: "צ'ק-אאוט והתארגנות", type: "arrival",
+            time: "09:00–10:00", category: "צ'ק-אאוט והתארגנות", type: "arrival",
             options: [
-              { title: "החזרת חדרים ואיסוף מזוודות מ-Hotel Pulse8", desc: "כדאי לצאת מהמלון לא יאוחר מ-11:00 כדי להגיע לשדה עד 12:00-12:15 (כשעתיים לפני ההמראה).", map: "Hotel Pulse8 Prague" }
+              { title: "החזרת חדרים ואיסוף מזוודות מ-Hotel Pulse8", desc: "כדאי לצאת מהמלון סביב 10:00 כדי להגיע לשדה עד 10:45–11:00, יותר משעתיים לפני ההמראה.", map: "Hotel Pulse8 Prague" }
             ]
           },
           {
-            time: "11:00–12:15", category: "נסיעה לשדה + צ'ק-אין", type: "arrival",
+            time: "10:00–11:15", category: "נסיעה לשדה + צ'ק-אין", type: "arrival",
             options: [
-              { title: "נסיעה לשדה התעופה (PRG)", desc: "כ-30-40 דקות במונית/Uber או במטרו+אוטובוס 59. צ'ק-אין ועלייה לטיסה של 14:30.", map: "Václav Havel Airport Prague" }
+              { title: "נסיעה לשדה התעופה (PRG)", desc: "כ־30–40 דקות במונית/Uber או במטרו+אוטובוס 59. צ'ק־אין לטיסה שממריאה ב־13:30 ונוחתת בישראל ב־18:15.", map: "Václav Havel Airport Prague" }
             ]
           }
         ]
@@ -654,7 +667,7 @@
       "skip": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6h12M6 18 18 6M18 18H6"/></svg>'
     };
 
-    const STORAGE_KEY = "prague-itinerary-v3";
+    const STORAGE_KEY = "prague-itinerary-v4";
     const defaultState = { activeDay: "day-1", choices: {}, statuses: {} };
     let state = loadState();
     let activeSheet = null;
@@ -678,7 +691,11 @@
       return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
     }
 
-    function mapUrl(query) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`; }
+    function mapUrl(query) {
+      return /^https?:\/\//i.test(query)
+        ? query
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
 
     function renderIcons(root = document) {
       root.querySelectorAll("[data-icon]").forEach(node => {
