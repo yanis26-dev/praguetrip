@@ -492,6 +492,13 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    const ohDeer = {
+      title: "Oh Deer Bakery — קרונאט וקפה",
+      desc: "מאפייה ב־Purkyňova 3 ליד Národní třída, עם קרונאטים מבצק קרואסון וקפה. פתוחה מדי יום 08:00–20:00.",
+      map: "Oh Deer Bakery Purkyňova 3 Prague",
+      url: "https://ohdeerbakery.cz/booking"
+    };
+
     const lunchOptions = [
       { title: "Lokál U Bílé kuželky — ליד גשר קארל", desc: "פאב־מסעדה צ'כי קלאסי עם פילזנר טרייה, גולאש, שניצל וגבינה מטוגנת. מתאים במיוחד אחרי המצודה ומאלה סטרנה. פתוח ו׳–ש׳ 11:00–00:00 · כ־200–600 CZK.", map: "https://maps.google.com/maps?cid=12224986149545632672", url: "https://lokal-ubilekuzelky.ambi.cz/" },
       { title: "Naše maso — קצבייה־ביסטרו", desc: "המבורגר בקר מיושן, Sekaná, פסטרמה וטרטר ברחוב Dlouhá בעיר העתיקה. פתוח ו׳–ש׳ 10:00–22:00 · מחיר בינוני; ביום ראשון סגור.", map: "https://maps.google.com/maps?cid=6156858937695005815", url: "https://www.nasemaso.cz/" },
@@ -526,7 +533,8 @@
               { title: "מסלול אוכל חג מולד + גבינה צלויה", desc: "מתחילים בשוק ואצלב עם גבינה צלויה, ממשיכים ל־Pekárna Kabát ל־vánočka, ל־Zrno zrnko ליין חם ועוגיות חג, דרך מגדל אבק השריפה, Aux Merveilleux de Fred לקינוח צרפתי, ומסיימים ב־Perníčkův sen עם ג'ינג'רברד. בחרו את הסניפים הקרובים למסלול במפות.", map: "Pekárna Kabát Wenceslas Square Prague" },
               { title: "שוק חג המולד Anděl + Smíchov", desc: "בחירה מקומית ופחות תיירותית ליד תחנת Anděl. בגלל הסגירה ב־20:00, זו אפשרות רק אם יוצאים ישירות מהמלון ומגיעים מוקדם; אחרת בחרו במסלול העיר העתיקה.", map: "Anděl Christmas Market Prague" },
               { title: "Manifesto Market Anděl — שוק אוכל מחומם", desc: "שוק אוכל רחוב ותרבות מחומם לחורף עם יותר מעשרה מטבחים, בהם ראמן, מקסיקני, בורגרים ואמפנדס, לצד קוקטיילים חמים. ביום חמישי פתוח 12:00–22:00; התשלום ללא מזומן.", map: "https://maps.google.com/maps?cid=16997943365703292822", url: "https://www.manifestomarket.com/prague/andel/cs" },
-              { title: "ערב רגוע בקרלין (אם עייפים מהטיסה)", desc: "הליכה קלה בין בתי הקפה והמאפיות של קרלין ליד המלון, בלי לחץ אחרי יום נסיעה — אפשר להשלים שווקים בימים הבאים.", map: "Karlín Prague" }
+              { title: "ערב רגוע בקרלין (אם עייפים מהטיסה)", desc: "הליכה קלה בין בתי הקפה והמאפיות של קרלין ליד המלון, בלי לחץ אחרי יום נסיעה — אפשר להשלים שווקים בימים הבאים.", map: "Karlín Prague" },
+              { ...ohDeer, desc: ohDeer.desc + " התחילו במאפייה סביב 19:00, לפני הסגירה, ואז המשיכו לשוק בכיכר ואצלב." }
             ]
           },
           {
@@ -551,7 +559,8 @@
               { title: "ארוחת בוקר ב-Eska (קרלין)", desc: "מאפייה ומסעדת שף מודרנית מעולה ממש ליד המלון. לחמים טריים, קפה גורמה ומאפים איכותיים.", map: "Eska Prague" },
               { title: "Café Imperial", desc: "בית קפה היסטורי מפואר בסגנון אר-נובו במרכז העיר, ידוע בארוחות הבוקר והעוגות שלו.", map: "Café Imperial Prague" },
               { title: "Espressocono — קפה, תותים ושוקולד", desc: "עצירת בוקר מתוקה ליד Masaryčka: קפה איכותי, קונוס בעבודת יד, גלידה וקינוחים עונתיים. מתאים במיוחד לפני היציאה לאטרקציה; ביום שישי המקום נפתח ב־08:00.", map: "Espressocono Prague", url: "https://www.espressocono.com/en" },
-              { title: "CINNAMOOD — רול קינמון", desc: "רולים טריים במילויים כמו פיסטוק, תפוח, Oreo ו־speculoos. הסניף המרכזי ב־Jungmannova נפתח ב־09:30, ולכן מתאים כפתיחת יום מעט מאוחרת.", map: "CINNAMOOD Jungmannova Prague", url: "https://cinnamoodrolls.com/czech-republic/?lang=en" }
+              { title: "CINNAMOOD — רול קינמון", desc: "רולים טריים במילויים כמו פיסטוק, תפוח, Oreo ו־speculoos. הסניף המרכזי ב־Jungmannova נפתח ב־09:30, ולכן מתאים כפתיחת יום מעט מאוחרת.", map: "CINNAMOOD Jungmannova Prague", url: "https://cinnamoodrolls.com/czech-republic/?lang=en" },
+              ohDeer
             ]
           },
           {
@@ -625,7 +634,8 @@
               { title: "קניון שני: Nový Smíchov", desc: "יותר מ־160 חנויות ומסעדות ליד תחנת Anděl בקו B, עם סופרמרקט וקולנוע. מתאים לסיום נוח עם ארוחת ערב באזור.", map: "Nový Smíchov Prague", url: "https://aplikace.novysmichov.eu/" },
               { title: "קניון שני: Palladium", desc: "מסיימים במיקום הכי מרכזי — Palladium, מדרחוב Na Příkopě והעיר העתיקה. קל להמשיך משם לשוק חג מולד או למסעדה.", map: "Palladium Prague", url: "https://www.palladiumpraha.cz/en/" },
               { title: "המשך קניות ב־Westfield Chodov", desc: "אם הבוקר הוקדש לאטרקציה או לקניון אחר, ממשיכים אחר הצהריים למתחם הגדול עם כ־250 חנויות וגישה ישירה במטרו C.", map: "Westfield Chodov Prague", url: "https://www.westfield.com/cz/czech-republic/chodov" },
-              { title: "המשך קניות ב־OC Letňany", desc: "עוד כמה שעות במתחם הגדול עם Tesco, אוכל וקולנוע. מתאים למי שבחר בבוקר במסלול אחר ורוצה להפוך את שבת ליום קניות מלא.", map: "OC Letňany Prague", url: "https://www.oc-letnany.cz/" }
+              { title: "המשך קניות ב־OC Letňany", desc: "עוד כמה שעות במתחם הגדול עם Tesco, אוכל וקולנוע. מתאים למי שבחר בבוקר במסלול אחר ורוצה להפוך את שבת ליום קניות מלא.", map: "OC Letňany Prague", url: "https://www.oc-letnany.cz/" },
+              ohDeer
             ]
           },
           {
@@ -649,7 +659,8 @@
           {
             time: "07:30–09:00", category: "בוקר קצר ⚠️", type: "warning",
             options: [
-              { title: "קפה ומאפה ליד המלון בקרלין", desc: "Proti Proudu או Bistro Karlín. אין זמן להרחבות היום — הטיסה יוצאת ב־13:30.", map: "Proti Proudu Prague" }
+              { title: "קפה ומאפה ליד המלון בקרלין", desc: "Proti Proudu או Bistro Karlín. אין זמן להרחבות היום — הטיסה יוצאת ב־13:30.", map: "Proti Proudu Prague" },
+              { ...ohDeer, desc: ohDeer.desc + " בראשון זו עצירת טייק־אוויי ב־08:00, רק אם יש מספיק זמן לחזור למלון עד 09:00 לקראת הצ׳ק־אאוט." }
             ]
           },
           {
